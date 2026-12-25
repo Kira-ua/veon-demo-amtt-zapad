@@ -1,0 +1,47 @@
+---
+import Channels from "./Channels.astro";
+import { company } from "../data/company";
+import { drawingText } from "../scripts/quote";
+---
+<section id="kontakty" data-rec="U-R004" aria-labelledby="con-title">
+  <div class="container grid">
+    <h2 id="con-title">Надішліть креслення Сергію Бакумову</h2>
+    <p class="who">Контактна особа АМТТ ЗАХІД</p>
+    <div class="main">
+      <a class="phone num" href={`tel:${company.phone}`}><span class="visually-hidden">Подзвонити: </span>{company.phoneText}</a>
+      <Channels scope="contacts" text={drawingText("")} mailText={drawingText("", true)} />
+      <p id="contact-system"></p>
+      <a class="mail" href={`mailto:${company.email}`}>{company.email}</a>
+    </div>
+    <div class="side">
+      <h3>Що вказати</h3>
+      <ul>
+        <li>тип стелі та розмір комірки або профілю</li>
+        <li>площу в м²</li>
+        <li>місто доставки</li>
+      </ul>
+      <h3>Графік роботи</h3>
+      <p class="num">Пн–Пт 09:00–18:00, субота й неділя — вихідні</p>
+      <h3>Представництво</h3>
+      <a class="map" href={company.map} target="_blank" rel="noopener">{company.address}<span class="visually-hidden">, відкрити на карті</span></a>
+    </div>
+  </div>
+</section>
+<style>
+  section { padding-block: var(--space-3xl); background: var(--color-accent); color: var(--color-accent-ink); }
+  h2, .who { grid-column: 1 / 10; }
+  .who { margin-top: var(--space-2xs); }
+  .main { grid-column: 1 / 8; margin-top: var(--space-xl); }
+  .side { grid-column: 9 / 13; margin-top: var(--space-xl); }
+  .phone { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: var(--space-md); font: 700 var(--text-phone)/1.2 var(--font-display); letter-spacing: -.03em; white-space: nowrap; text-decoration: none; }
+  .mail, .map { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-underline-offset: .2em; }
+  .main :global(.link) { color: var(--color-accent-ink); }
+  .side h3 { margin-top: var(--space-lg); margin-bottom: var(--space-2xs); }
+  .side h3:first-child { margin-top: 0; }
+  .side li { padding-block: var(--space-2xs); border-top: 1px solid var(--color-accent-ink); }
+  @media (hover: hover) { .phone:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; } }
+  @media (max-width: 60rem) {
+    h2, .who, .main, .side { grid-column: 1 / -1; }
+    .main { margin-top: var(--space-md); }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import { getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Calculator from "../components/Calculator.astro";
+import Systems from "../components/Systems.astro";
+import Objects from "../components/Objects.astro";
+import Order from "../components/Order.astro";
+import Production from "../components/Production.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import logo from "../assets/logo.png";
+import { company } from "../data/company";
+const icon = await getImage({ src: logo, width: 64, height: 64, fit: "contain", background: "white", format: "png" });
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", name: company.name, telephone: company.phone, email: company.email, address: { "@type": "PostalAddress", streetAddress: "вул. Антоновича, 138 Б", addressLocality: "Львів", addressCountry: "UA" }, sameAs: [company.instagram, company.facebook] },
+    { "@type": "WebSite", name: company.name, inLanguage: "uk" },
+  ],
+};
+---
+<Base lang="uk" title="Металеві підвісні стелі: грильято, рейка — АМТТ ЗАХІД" description="Грильято, кубоподібна рейка, касети та каркас T24 і T15. Орієнтовний розрахунок за площею. Львів, доставка по Україні.">
+  <Fragment slot="head">
+    <link rel="icon" type="image/png" href={icon.src} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+  <Hero />
+  <Calculator />
+  <Systems />
+  <Objects />
+  <Order />
+  <Production />
+  <Contacts />
+  <Footer slot="footer" />
+  <script src="../scripts/home.ts"></script>
+</Base>

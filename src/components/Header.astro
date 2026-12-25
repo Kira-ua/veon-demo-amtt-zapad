@@ -1,0 +1,47 @@
+---
+import { getImage } from "astro:assets";
+import Icon from "./Icon.astro";
+import logo from "../assets/logo.png";
+import { company } from "../data/company";
+const mark = await getImage({ src: logo, width: 168, format: "webp" });
+const items = [["Розрахунок", "rozrahunok"], ["Системи", "systemy"], ["Обʼєкти", "obiekty"], ["Умови", "zamovlennia"], ["Контакти", "kontakty"]];
+---
+<header id="site-header" data-rec="U-R002">
+  <div class="container bar">
+    <a class="logo" href="#hero"><img src={mark.src} width="56" height="52" alt="АМТТ Захід, на початок сторінки" /></a>
+    <button id="menu-toggle" class="icon-btn js-only" type="button" aria-expanded="false" aria-controls="menu" aria-label="Меню"><Icon name="menu" /></button>
+    <nav id="menu" aria-label="Головне меню">
+      <ul>{items.map(([t, id]) => <li><a href={`#${id}`}>{t}</a></li>)}</ul>
+    </nav>
+    <a class="tel" href={`tel:${company.phone}`}><Icon name="phone" /><span class="visually-hidden">Подзвонити: </span><span class="tel__num num">{company.phoneText}</span></a>
+  </div>
+</header>
+<style>
+  header { position: sticky; top: 0; z-index: 30; background: var(--color-surface); }
+  .bar { display: flex; align-items: center; gap: var(--space-lg); height: var(--header-h); }
+  .logo { display: block; flex: none; }
+  .logo img { width: 56px; height: 52px; mix-blend-mode: multiply; }
+  nav ul { display: flex; gap: var(--space-2xs); }
+  nav a, .tel { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; white-space: nowrap; }
+  nav a { padding-inline: var(--space-xs); text-underline-offset: .3em; }
+  .tel { margin-left: auto; gap: var(--space-2xs); font-weight: 600; }
+  .icon-btn { display: none; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: var(--radius); background: none; cursor: pointer; }
+  .icon-btn[aria-expanded="true"] { background: var(--color-text); color: var(--color-surface); }
+  .icon-btn:active { transform: translateY(1px); }
+  .tel svg { display: none; }
+  @media (hover: hover) { nav a:hover, .tel:hover { text-decoration: underline; text-decoration-thickness: 2px; } }
+  @media (max-width: 60rem) {
+    .bar { gap: var(--space-2xs); }
+    .icon-btn { display: inline-flex; order: 3; margin-right: calc(-1 * var(--space-xs)); }
+    .tel svg { display: block; }
+    :global(.js) nav { position: absolute; inset: 100% 0 auto; padding: var(--space-xs) var(--gutter) var(--space-md); background: var(--color-surface); border-block: 1px solid var(--color-rule); visibility: hidden; opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+    :global(.js) nav.is-open { visibility: visible; opacity: 1; }
+    :global(.js) nav ul { display: block; }
+    :global(.js) nav a { display: flex; min-height: 52px; padding-inline: 0; font-weight: 600; font-size: var(--text-h3); }
+  }
+  @media (max-width: 40rem) {
+    .tel { justify-content: center; width: 48px; height: 48px; }
+    .tel__num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  @media (max-width: 60rem) { :global(html:not(.js)) nav { display: none; } }
+</style>

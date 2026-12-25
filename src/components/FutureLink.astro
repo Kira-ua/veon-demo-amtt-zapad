@@ -1,0 +1,6 @@
+---
+// A future page that is not built yet: inactive text with a visible note, never a link to the client's current site.
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<span class:list={["future-link", cls]} role="link" aria-disabled="true" tabindex="0"><span><slot /></span> <span class="future-link__note">Розділ у розробці</span></span>

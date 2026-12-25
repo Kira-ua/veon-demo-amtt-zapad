@@ -1,0 +1,13 @@
+---
+// Radio group drawn as one split frame. Arrow keys work natively.
+interface Props { name: string; legend: string; options: { value: string; label: string; wide?: boolean }[]; unit?: string; checked: string; class?: string; }
+const { name, legend, options, unit, checked, class: cls } = Astro.props;
+---
+<fieldset class:list={["seg", cls]}>
+  <legend>{legend}</legend>
+  <div class="seg__row num">
+    {options.map((o) => (
+      <label class:list={["seg__item", o.wide && "seg__item--wide"]}><input type="radio" name={name} value={o.value} checked={o.value === checked} /><span>{o.label}{unit && <span class="visually-hidden"> {unit}</span>}</span></label>
+    ))}
+  </div>
+</fieldset>

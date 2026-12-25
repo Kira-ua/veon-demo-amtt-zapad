@@ -1,0 +1,63 @@
+/* Hallmark · shape: ceiling over a selector, then one plan divided by twelve · genre: modern-minimal · theme: custom · job: buy · idea: "one cell drives everything: the logo is already an orange cell, the page unfolds it into the ceiling overhead" · vibe: "cool zinc, orange metal, exact price"
+ * paper: #EDF1F2 · accent: #FE9001 · display: Geologica · body: Golos Text · hero: interactive ceiling in perspective on top, headline and cell choice with price under it · nav: logo, five anchors, phone · footer: light, compact, one row of future pages and socials · imagery: client photos · signature: press 200 and the ceiling opens while the price falls
+ * axes: light/sans/orange · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, client photos are small and watermarked; the drawn ceiling leads and photos are shown no larger than their source */
+/* Hallmark · dismissed 23 · the orange field is the declared posture: only the ceiling and the contact block carry it as a surface, design/concept.md section 5 */
+/* Hallmark · dismissed 28a · the lazy picture is the small ceiling inside the calculator, below the first screen; the hero picture has fetchpriority high */
+/* Hallmark · dismissed F3 · balance is set once for h1, h2 and h3 in global.css; the component rules only place the heads on the grid */
+:root {
+  /* colour roles, design/concept.md */
+  --color-bg: #EDF1F2;
+  --color-surface: #FAFCFC;
+  --color-text: #1A2227;
+  --color-muted: #52606A;
+  --color-accent: #FE9001;
+  --color-accent-ink: #1A2227;
+  --color-accent-press: #E57F00;
+  --color-link: #8A4300;
+  --color-rule: #C9D2D6;
+  --color-edge: #75838B;
+  --color-error: #B3261E;
+  --color-focus: #1A2227;
+  --color-rib-face: #D97600;
+  --color-rib-side: #B45F00;
+
+  --font-display: "Geologica", "Geologica Fallback", sans-serif;
+  --font-body: "Golos Text", "Golos Fallback", sans-serif;
+
+  /* 1440 / 390: h1 64/34, h2 48/30, sum 72/44, h3 24/21, text 17/16, note 15 */
+  --text-h1: clamp(2rem, 1.43rem + 2.857vw, 4rem);
+  --text-h2: clamp(1.75rem, 1.457rem + 1.714vw, 3rem);
+  --text-sum: clamp(2.5rem, 2.1rem + 2.667vw, 4.5rem);
+  --text-prompt: clamp(1.3125rem, 1.07rem + 1vw, 2rem);
+  --text-price: clamp(2.25rem, 1.99rem + 1vw, 3rem);
+  --text-phone: clamp(1.625rem, 0.85rem + 3.1vw, 3.75rem);
+  --text-h3: clamp(1.3125rem, 1.24rem + 0.29vw, 1.5rem);
+  --text-body: clamp(1rem, 0.977rem + 0.095vw, 1.0625rem);
+  --text-note: 0.9375rem;
+
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 36px;
+  --space-xl: 48px;
+  --space-2xl: 72px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --gutter: 64px;
+  --gap: 24px;
+  --container: 1360px;
+
+  --radius: 12px;
+  --control: 52px;
+  --header-h: 72px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-short: 200ms;
+  --dur-photo: 500ms;
+  --dur-hero: 700ms;
+}
+@media (max-width: 75rem) { :root { --gutter: 36px; } }
+@media (max-width: 60rem) { :root { --gutter: 24px; --space-3xl: 80px; --space-4xl: 96px; --header-h: 64px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --gap: 16px; --space-2xl: 64px; --space-3xl: 64px; --space-4xl: 80px; --dur-photo: 300ms; --dur-hero: 400ms; } }

@@ -1,0 +1,69 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import zhytomyr from "../assets/zhytomyr.jpg";
+import chudo from "../assets/chudo.jpg";
+import bristol from "../assets/bristol.jpg";
+import jasmine from "../assets/jasmine-shop.jpg";
+const wideSizes = "(max-width: 960px) 94vw, 900px";
+const smallSizes = "(max-width: 960px) 94vw, 430px";
+const works = {
+  a: { img: zhytomyr, w: [480, 720, 1024], sizes: wideSizes, name: "Житомирський меблевий комбінат", what: "Рейка трикутної форми", alt: "Торгова галерея з металевою рейковою стелею та жовтою смугою зі світильниками" },
+  b: { img: chudo, w: [430, 529], sizes: "(max-width: 640px) 92vw, 430px", name: "Дитячий супермаркет «Чудо острів»", what: "Грильято", alt: "Вхід до супермаркету «Чудо острів» із зеленою вивіскою під темною стелею грильято" },
+  c: { img: bristol, w: [430, 850], sizes: smallSizes, name: "ТРЦ «Бристоль», Ковель", what: "Грильято й каркас T24", alt: "Кафе в ТРЦ «Бристоль» під темною стелею грильято" },
+  d: { img: jasmine, w: [480, 720, 1068], sizes: wideSizes, name: "Магазини «Жасмін»", what: "Грильято", alt: "Вітрина магазину «Жасмін», усередині видно стелю грильято" },
+};
+const order = ["a", "b", "c", "d"] as const;
+---
+<section id="obiekty" data-rec="U-R007" aria-labelledby="obj-title">
+  <div class="container">
+    <h2 id="obj-title">Ці стелі вже змонтовано</h2>
+    <div class="grid works" data-rec="P-R003">
+      {order.map((k) => (
+        <figure class={`w-${k}`}>
+          <div class="photo" data-reveal><Picture src={works[k].img} formats={["avif", "webp"]} widths={works[k].w} sizes={works[k].sizes} decoding="sync" alt={works[k].alt} /></div>
+          <figcaption><h3>{works[k].name}</h3><p>{works[k].what}</p></figcaption>
+        </figure>
+      ))}
+      <div class="export">
+        <h3>Поставки до Румунії</h3>
+        <ul class="num">
+          <li><b>1 600 м²</b> грильято 200×200, Бухарест</li>
+          <li><b>1 700 м²</b> грильято 120×120, Ясси</li>
+        </ul>
+      </div>
+      <div class="next">
+        <a class="btn" href="#rozrahunok">Прорахувати схожу стелю</a>
+        <FutureLink>Усі обʼєкти</FutureLink>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  section { padding-bottom: var(--space-4xl); scroll-margin-top: calc(var(--header-h) + var(--space-lg)); }
+  .works { margin-top: var(--space-xl); grid-template-rows: auto 1fr auto auto 1fr; }
+  .w-a { grid-column: 1 / 9; grid-row: 1 / 3; }
+  .w-b { grid-column: 9 / 13; grid-row: 1; }
+  .export { grid-column: 9 / 13; grid-row: 2; align-self: end; margin-top: var(--space-lg); }
+  .w-c { grid-column: 1 / 5; grid-row: 4; }
+  .next { grid-column: 1 / 5; grid-row: 5; align-self: end; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2xs); }
+  .w-d { grid-column: 5 / 13; grid-row: 4 / 6; }
+  .w-c, .w-d { margin-top: var(--space-2xl); }
+  .w-a .photo { aspect-ratio: 3 / 2; }
+  .w-d .photo { aspect-ratio: 16 / 9; }
+  .w-b .photo { aspect-ratio: 529 / 327; max-width: 529px; }
+  .w-c .photo { aspect-ratio: 4 / 3; }
+  .w-d :global(img) { object-position: 50% 30%; }
+  figcaption { margin-top: var(--space-sm); }
+  figcaption p { margin-top: var(--space-3xs); color: var(--color-muted); }
+  .export li { padding-block: var(--space-xs); border-top: 1px solid var(--color-edge); }
+  .export ul { margin-top: var(--space-sm); }
+  .export b { display: block; font: 700 var(--text-price)/1.1 var(--font-display); letter-spacing: -.02em; }
+  @media (max-width: 60rem) {
+    .works { display: grid; grid-template-rows: none; row-gap: var(--space-lg); margin-top: var(--space-lg); }
+    .works > * { grid-column: 1 / -1; grid-row: auto; margin-top: 0; }
+    .w-a { order: 1; } .w-b { order: 2; } .w-c { order: 3; } .w-d { order: 4; } .export { order: 5; } .next { order: 6; }
+  }
+  @media (min-width: 40.01rem) and (max-width: 60rem) { .works > .w-b { grid-column: 1 / 7; } .works > .w-c { grid-column: 7 / 13; } .w-b .photo, .w-c .photo { aspect-ratio: 529 / 327; } }
+  @media (max-width: 40rem) { .next .btn { width: 100%; } }
+</style>

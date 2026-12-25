@@ -1,0 +1,36 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { company } from "../data/company";
+---
+<footer>
+  <div class="container foot">
+    <p class="name">{company.name}</p>
+    <ul class="pages">
+      <li><FutureLink>Кейси та рішення</FutureLink></li>
+      <li><FutureLink>Документи та прайс</FutureLink></li>
+      <li><FutureLink>Партнерам</FutureLink></li>
+      <li><FutureLink>Політика конфіденційності</FutureLink></li>
+    </ul>
+    <ul class="social">
+      <li><a class="link" href={company.instagram} target="_blank" rel="noopener">Instagram</a></li>
+      <li><a class="link" href={company.facebook} target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+  </div>
+</footer>
+<div id="mobile-bar" class="mobile-bar">
+  <a class="btn btn--main" href="#rozrahunok">Розрахувати</a>
+  <a class="btn" href={`tel:${company.phone}`}>Подзвонити</a>
+</div>
+<style>
+  footer { background: var(--color-surface); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-lg); padding-block: var(--space-lg); }
+  .name { font: 700 var(--text-h3)/1.2 var(--font-display); }
+  ul { display: flex; flex-wrap: wrap; column-gap: var(--space-md); }
+  .social { margin-left: auto; }
+  @media (max-width: 60rem) { .social { margin-left: 0; } }
+  @media (max-width: 40rem) {
+    .foot { display: block; }
+    .pages { display: grid; margin-block: var(--space-xs); }
+    :global(.js) footer { padding-bottom: calc(var(--control) + var(--space-sm)); }
+  }
+</style>

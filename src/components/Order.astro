@@ -1,0 +1,57 @@
+---
+const steps = [
+  ["Креслення", "Надішліть креслення або напишіть тип стелі, площу й місто."],
+  ["Прорахунок", "Менеджер безкоштовно готує специфікацію за кресленням. За даними сайту компанії — за 1 годину. Працюємо Пн–Пт 09:00–18:00."],
+  ["Рахунок і передоплата", "Оплата на рахунок, готівкою або за реквізитами — після прорахунку."],
+  ["Відвантаження", "Новою Поштою, транспортною компанією або самовивозом."],
+];
+---
+<section id="zamovlennia" data-rec="U-R006" aria-labelledby="ord-title">
+  <div class="container">
+    <h2 id="ord-title">Від креслення до відвантаження</h2>
+    <ol>{steps.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    <div class="grid terms">
+      <div>
+        <h3>Доставка</h3>
+        <ul>
+          <li>Нова Пошта: довжина до трьох метрів.</li>
+          <li>Довший профіль: транспортна компанія або самовивіз.</li>
+          <li>Відправляємо лише за передоплатою.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Оплата й гарантія</h3>
+        <ul>
+          <li>Рахунок виставляє менеджер після прорахунку.</li>
+          <li>Гарантія — на всі типи продукції.</li>
+          <li>Строк гарантії уточнюйте в менеджера.</li>
+        </ul>
+      </div>
+    </div>
+    <a class="link" href="#kontakty">Надіслати креслення</a>
+  </div>
+</section>
+<style>
+  section { padding-block: var(--space-3xl); background: var(--color-surface); }
+  ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-3xs); margin-top: var(--space-2xl); }
+  li { min-width: 0; }
+  ol li::before { content: ""; display: block; height: 20px; margin-bottom: var(--space-md); background: var(--color-text); }
+  ol li:first-child::before { border-radius: var(--radius) 0 0 var(--radius); }
+  ol li:last-child::before { border-radius: 0 var(--radius) var(--radius) 0; }
+  ol h3, ol p { padding-right: var(--space-md); }
+  ol p { margin-top: var(--space-2xs); }
+  .terms { margin-top: var(--space-2xl); row-gap: var(--space-lg); }
+  .terms > div { grid-column: span 6; }
+  .terms + .link { margin-top: var(--space-md); }
+  .terms ul { margin-top: var(--space-xs); }
+  .terms li { padding-block: var(--space-xs); border-top: 1px solid var(--color-rule); }
+  @media (max-width: 60rem) {
+    ol { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3xs); margin-top: var(--space-lg); }
+    ol li { position: relative; padding: 0 0 var(--space-lg) var(--space-lg); }
+    ol li::before { position: absolute; inset: 0 auto 0 0; width: 12px; height: auto; margin: 0; }
+    ol li:first-child::before { border-radius: var(--radius) var(--radius) 0 0; }
+    ol li:last-child::before { border-radius: 0 0 var(--radius) var(--radius); }
+    .terms { margin-top: var(--space-xl); }
+  }
+  @media (max-width: 40rem) { .terms > div { grid-column: 1 / -1; } }
+</style>

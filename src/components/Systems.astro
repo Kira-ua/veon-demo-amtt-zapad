@@ -1,0 +1,123 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import cat from "../assets/grilyato-cat.jpg";
+import rail from "../assets/retroville.jpg";
+import cassette from "../assets/cassette-board.jpg";
+import t24 from "../assets/t24.jpg";
+import screen from "../assets/screen.jpg";
+import mesh from "../assets/mesh.jpg";
+import prices from "../data/prices.json";
+import { priceNote } from "../data/company";
+import { perMetre } from "../scripts/quote";
+const from = (l: { kop: number }[]) => perMetre(Math.min(...l.map((s) => s.kop)));
+const main = [
+  { kind: "g", id: "g", title: "Грильято", text: "Оцинкована сталь, квадратна комірка.", list: prices.g, unit: "Комірка, мм", img: cat, alt: "Касети грильято червоного, білого та деревного кольорів", cta: "Розрахувати грильято", plan: "Схема грильято в плані: 6 на 6 комірок у модулі 600 на 600 мм" },
+  { kind: "k", id: "k", title: "Кубоподібна стеля", text: "Паралельні металеві рейки.", list: prices.k, unit: "Профіль, мм", img: rail, alt: "Кубоподібна стеля під дерево з білим вигнутим обрамленням", caption: "Кубоподібна стеля під дерево", cta: "Розрахувати кубоподібну", plan: "Схема кубоподібної стелі в плані: паралельні рейки" },
+];
+const small = [
+  { title: "Касетні стелі", text: "600×600 і 600×1200 мм", ask: "касетна стеля", img: cassette, alt: "Дві металеві касети: біла й під дерево" },
+  { title: "Каркас T24 і T15", text: "Підвісна каркасна система", ask: "каркасна система T24 або T15", img: t24, alt: "Схема підвісного каркаса T24 з плитами" },
+  { title: "Екранна стеля", text: "Пластинчаста", ask: "екранна стеля", img: screen, alt: "Екранна пластинчаста стеля у великій залі" },
+  { title: "Сітчаста стеля", text: "Касета 600×600 мм", ask: "сітчаста стеля, касета 600×600", img: mesh, alt: "Металева сітка касети зблизька" },
+];
+---
+<section id="systemy" data-rec="U-R004,S-R002" aria-labelledby="sys-title">
+  <div class="container">
+    <h2 id="sys-title">Шість систем металевих стель</h2>
+    <p class="ask">Не знаєте, яку обрати? <a class="link" href="#kontakty">Напишіть менеджеру</a></p>
+    <div class="plan">
+      {main.map((s) => (
+        <article class="big">
+          <div class="big__look">
+            <figure>
+              <svg viewBox="0 0 600 600" role="img" aria-label={s.plan}>
+                {s.kind === "g"
+                  ? <path d={[0, 1, 2, 3, 4, 5, 6].map((i) => `M${5 + i * 98.3} 0V600M0 ${5 + i * 98.3}H600`).join("")} stroke="currentColor" stroke-width="10" />
+                  : <path d={[0, 1, 2, 3, 4].map((i) => `M${30 + i * 135} 0V600`).join("")} stroke="currentColor" stroke-width="35" />}
+              </svg>
+              <figcaption class="note">Схематично</figcaption>
+            </figure>
+            <figure>
+              <div class="photo"><Picture src={s.img} formats={["avif", "webp"]} widths={[380, 640]} sizes="(max-width: 960px) 60vw, 370px" alt={s.alt} /></div>
+              {s.caption && <figcaption class="note">{s.caption}</figcaption>}
+            </figure>
+          </div>
+          <div class="big__head">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <p class="big__from num">від {from(s.list)}</p>
+          </div>
+          <table class="num">
+            <caption class="visually-hidden">{s.title}: ціни за м²</caption>
+            <thead><tr><th scope="col">{s.unit}</th><th scope="col">Ціна</th></tr></thead>
+            <tbody>{s.list.map((p) => <tr><th scope="row">{p.label}</th><td>{perMetre(p.kop)}</td></tr>)}</tbody>
+          </table>
+          <a class="btn" href="#rozrahunok" data-pick={s.kind}>{s.cta}</a>
+        </article>
+      ))}
+      {small.map((s) => (
+        <article class="small">
+          <div class="photo"><Picture src={s.img} formats={["avif", "webp"]} widths={[300, 560]} sizes="(max-width: 640px) 40vw, (max-width: 960px) 45vw, 280px" alt={s.alt} /></div>
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <a class="link" href="#kontakty" data-ask={s.ask}>Запитати ціну<span class="visually-hidden">: {s.ask}</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="foot">
+      <p class="note">{priceNote.replace("Ціна", "Ціни")}</p>
+      <FutureLink>Каталог систем</FutureLink>
+    </div>
+  </div>
+</section>
+<style>
+  section { padding-block: var(--space-4xl); }
+  .ask { margin-top: var(--space-2xs); }
+  .plan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-lg); border: 1px solid var(--color-edge); border-radius: var(--radius); }
+  .big { display: flex; flex-direction: column; grid-column: span 2; padding: var(--space-md); border-bottom: 1px solid var(--color-edge); }
+  .big .btn { align-self: flex-start; margin-top: auto; }
+  .big + .big, .small + .small { border-left: 1px solid var(--color-edge); }
+  .big__look { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: var(--space-xs); }
+  .big__look figure { display: flex; flex-direction: column; }
+  .big__look svg, .big__look .photo { width: 100%; height: clamp(150px, 16vw, 224px); }
+  .big__look svg { padding: 0; }
+  figcaption { margin-top: var(--space-2xs); min-height: 1lh; }
+  .big__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-sm); align-items: baseline; margin-top: var(--space-md); }
+  .big__head p:nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
+  .big__from { font: 700 var(--text-h3)/1.15 var(--font-display); }
+  table { width: 100%; margin-block: var(--space-sm) var(--space-md); border-collapse: collapse; }
+  th, td { padding: var(--space-2xs) 0; border-top: 1px solid var(--color-rule); text-align: left; font-weight: 400; }
+  td, th:last-child { text-align: right; }
+  tbody th { font-weight: 600; }
+  thead th { border: 0; font-size: var(--text-note); color: var(--color-muted); }
+  .small { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-md); }
+  .small .photo { aspect-ratio: 4 / 3; background: var(--color-surface); }
+  .small:nth-child(3) .photo { background: var(--color-surface); }
+  .small:nth-child(3) :global(img) { object-fit: contain; }
+  .small h3 { margin-bottom: var(--space-3xs); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2xs) var(--space-md); margin-top: var(--space-sm); }
+  @media (max-width: 60rem) {
+    .big { grid-column: 1 / -1; }
+    .big + .big { border-left: 0; }
+    .big__look svg, .big__look .photo { height: clamp(120px, 30vw, 260px); }
+    .small { grid-column: span 2; }
+    .small + .small { border-left: 0; }
+    .small:nth-child(even) { border-left: 1px solid var(--color-edge); }
+    .small:nth-child(n + 5) { border-top: 1px solid var(--color-edge); }
+  }
+  @media (max-width: 40rem) {
+    .big, .small { padding: var(--space-sm); }
+    .big .btn { width: 100%; }
+    .small { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; }
+    .small:nth-child(even) { border-left: 0; }
+    .small + .small { border-top: 1px solid var(--color-edge); }
+  }
+  @media (max-width: 23.4rem) {
+    .big__head { grid-template-columns: minmax(0, 1fr); }
+    .big__head p:nth-child(2) { grid-row: auto; }
+    .big__from { margin-top: var(--space-2xs); }
+  }
+</style>

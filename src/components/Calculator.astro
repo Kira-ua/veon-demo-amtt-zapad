@@ -1,0 +1,103 @@
+---
+import { getImage } from "astro:assets";
+import Seg from "./Seg.astro";
+import Channels from "./Channels.astro";
+import narrow from "../assets/ceiling-narrow.png";
+import prices from "../data/prices.json";
+import { company } from "../data/company";
+import { perMetre, quoteText, type Quote } from "../scripts/quote";
+const strip = await getImage({ src: narrow, format: "webp", quality: 60 });
+const start: Quote = { kind: "g", size: "100", area: "", city: "" };
+const unsure = { value: "none", label: "Ще не визначився", wide: true };
+const opts = (list: { id: string; label: string }[]) => [...list.map((s) => ({ value: s.id, label: s.label })), unsure];
+---
+<section id="rozrahunok" data-rec="U-R005,G-R001,F-R002" aria-labelledby="calc-title">
+  <div class="container">
+    <h2 id="calc-title">Порахуйте стелю за площею</h2>
+    <p class="no-js lead">Розрахунок працює з увімкненим JavaScript. Ціни за м² наведено <a href="#systemy">біля кожної системи</a>, а менеджер порахує вартість за вашим кресленням.</p>
+    <div class="grid calc">
+      <div class="calc__pick js-only">
+        <Seg name="kind" legend="Тип стелі" checked="g" options={[{ value: "g", label: "Грильято" }, { value: "k", label: "Кубоподібна" }, { value: "o", label: "Інша система" }]} />
+        <div data-sizes="g"><Seg name="size-g" legend="Комірка, мм" checked="100" options={opts(prices.g)} /></div>
+        <div data-sizes="k" hidden><Seg name="size-k" legend="Профіль, мм" checked={prices.k[0].id} options={opts(prices.k)} /></div>
+      </div>
+      <div class="field calc__area js-only">
+        <label for="area">Площа, м²</label>
+        <input id="area" type="text" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="area-error" aria-invalid="false" />
+        <p class="field__error" id="area-error"></p>
+      </div>
+      <div class="calc__result js-only">
+        <p class="calc__sum num" id="calc-sum">Вкажіть площу — покажемо орієнтовну суму</p>
+        <p class="calc__rate num" id="calc-rate">{perMetre(prices.g[2].kop)}, комірка 100×100</p>
+        <p class="note" id="calc-note">Орієнтовна сума за цінами зі знижкою, опублікованими на сайті компанії 25.12.2026. Строк дії знижки не вказано. Доставку не враховано. Комплектацію, висоту профілю, колір і точну вартість підтверджує менеджер.</p>
+        <p class="note" id="calc-note-other" hidden>Комплектацію, розміри й вартість підтверджує менеджер.</p>
+        <p class="visually-hidden" id="calc-live" aria-live="polite"></p>
+      </div>
+      <div class="field calc__city js-only">
+        <label for="city">Місто, необовʼязково</label>
+        <input id="city" type="text" autocomplete="address-level2" maxlength="60" />
+      </div>
+      <figure class="js-only">
+        <div class="ceiling calc__ceiling" data-ceiling="calc" role="img" aria-label="Схема стелі грильято, комірка 100 на 100 мм"><img src={strip.src} width="900" height="420" alt="" loading="lazy" /></div>
+        <figcaption class="note" id="calc-caption">Схематично: грильято 100×100 мм</figcaption>
+      </figure>
+      <div class="calc__out">
+        <h3>Надіслати менеджеру</h3>
+        <Channels scope="calc" text={quoteText(start)} mailText={quoteText(start, true)} />
+        <p class="note calc__direct">Застосунок не відкрився? <a href={`tel:${company.phone}`} class="nb">{company.phoneText}</a> <a href={`mailto:${company.email}`}>{company.email}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  section { margin-top: var(--space-3xl); padding-block: var(--space-3xl); background: var(--color-surface); }
+  .lead { margin-top: var(--space-sm); max-width: 60ch; }
+  /* Source order is the phone order: size, area, sum, city, drawing, channels. Wider screens place the same blocks on the grid. */
+  .calc { margin-top: var(--space-xl); grid-template-rows: auto auto 1fr; row-gap: var(--space-lg); }
+  .calc__pick { grid-column: 1 / 7; grid-row: 1; display: grid; align-content: start; gap: var(--space-lg); }
+  .calc__area { grid-column: 1 / 4; grid-row: 2; }
+  .calc__city { grid-column: 4 / 7; grid-row: 2; }
+  figure { grid-column: 1 / 7; grid-row: 3; }
+  .calc__result { grid-column: 7 / 13; grid-row: 1; padding-left: var(--space-md); }
+  .calc__out { grid-column: 7 / 13; grid-row: 2 / 4; padding-left: var(--space-md); }
+  .calc__pick > :global(.seg .seg__row) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-sizes="g"] :global(.seg__row) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  [data-sizes="k"] :global(.seg__row) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .calc__pick :global([data-sizes] .seg__item--wide) { grid-column: 1 / -1; }
+  .field > label { display: block; }
+  .field input { width: 100%; height: var(--control); padding: 0 var(--space-sm); border: 1px solid var(--color-edge); border-radius: var(--radius); background: var(--color-surface); }
+  .field input[aria-invalid="true"] { border-color: var(--color-error); }
+  .field__error { min-height: 1lh; margin-top: var(--space-2xs); color: var(--color-error); font-size: var(--text-note); }
+  .calc__ceiling { height: 208px; border-radius: var(--radius); }
+  figcaption { margin-top: var(--space-2xs); }
+  .calc__sum { min-height: calc(var(--text-sum) * 1.05); font: 700 var(--text-prompt)/1.15 var(--font-display); letter-spacing: -.02em; text-wrap: balance; }
+  .calc__sum:global(.is-sum) { font-size: var(--text-sum); line-height: 1.05; letter-spacing: -.03em; }
+  .calc__rate { margin-top: var(--space-2xs); min-height: 1lh; margin-bottom: var(--space-sm); font-weight: 600; }
+  .calc__rate:empty { display: none; }
+  h3 { margin-bottom: var(--space-sm); }
+  .calc__direct a { display: inline-flex; align-items: center; min-height: 44px; margin-right: var(--space-xs); color: var(--color-link); }
+  @media (max-width: 60rem) {
+    .calc { grid-template-rows: none; row-gap: var(--space-md); margin-top: var(--space-lg); }
+    .calc__pick, .calc__result, figure, .calc__out { grid-column: 1 / -1; padding-left: 0; }
+    .calc__area { grid-column: 1 / 7; }
+    .calc__city { grid-column: 7 / 13; }
+    .calc__result { grid-row: 3; }
+    figure { grid-row: 4; }
+    .calc__out { grid-row: 5; }
+  }
+  @media (max-width: 40rem) {
+    .calc > * { grid-column: 1 / -1; grid-row: auto; }
+    .calc__pick { gap: var(--space-md); }
+    .calc__area { margin-bottom: calc(-1 * var(--space-sm)); }
+    .calc__ceiling { height: 120px; }
+    [data-sizes="g"] :global(.seg__row) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    [data-sizes="g"] :global(.seg__item) { grid-column: span 2; }
+    [data-sizes="g"] :global(.seg__item:nth-child(n + 4)) { grid-column: span 3; }
+    [data-sizes="k"] :global(.seg__row) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-sizes] :global(.seg__item.seg__item--wide) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 23.4rem) {
+    .calc__pick > :global(.seg .seg__row) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .calc__pick > :global(.seg .seg__item:last-child) { grid-column: 1 / -1; }
+  }
+</style>

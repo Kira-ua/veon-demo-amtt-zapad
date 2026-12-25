@@ -1,0 +1,27 @@
+---
+import { Picture } from "astro:assets";
+import a from "../assets/prod-7.jpg";
+import b from "../assets/prod-10.jpg";
+import c from "../assets/prod-6.jpg";
+import d from "../assets/prod-11.jpg";
+const photos = [
+  { img: a, alt: "Рулон металевої стрічки на розмотувачі в цеху" },
+  { img: b, alt: "Білий профіль на столі виробничої лінії" },
+  { img: c, alt: "Профілювальна лінія зблизька" },
+  { img: d, alt: "Лінія з пультом керування" },
+];
+---
+<section id="vyrobnytstvo" data-rec="U-R007,P-R002" aria-labelledby="prod-title">
+  <div class="container">
+    <h2 id="prod-title">Лінії, на яких роблять профіль</h2>
+    <div class="strip photo">{photos.map((p) => <Picture src={p.img} formats={["avif", "webp"]} widths={[330, 640]} sizes="(max-width: 960px) 48vw, 330px" alt={p.alt} />)}</div>
+    <p class="fact num">За даними сайту компанії: 40 000 м² виробничої території, понад 10 ліній.</p>
+  </div>
+</section>
+<style>
+  section { padding-block: var(--space-4xl); }
+  .strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-xl); }
+  .strip :global(img) { aspect-ratio: 3 / 4; }
+  .fact { margin-top: var(--space-md); font-weight: 600; }
+  @media (max-width: 60rem) { .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-lg); } }
+</style>

@@ -1,0 +1,66 @@
+---
+import { Picture, getImage } from "astro:assets";
+import Seg from "./Seg.astro";
+import wide from "../assets/ceiling-wide.png";
+import narrow from "../assets/ceiling-narrow.png";
+import bristol from "../assets/bristol.jpg";
+import prices from "../data/prices.json";
+import { priceNote } from "../data/company";
+import { perMetre } from "../scripts/quote";
+const [big, small] = await Promise.all([getImage({ src: wide, format: "webp", quality: 60 }), getImage({ src: narrow, format: "webp", quality: 60 })]);
+const start = prices.g.find((s) => s.id === "100")!;
+---
+<section id="hero" data-rec="U-R001,S-R001">
+  <div class="ceiling hero__ceiling" data-ceiling="hero" role="img" aria-label="Схема стелі грильято, комірка 100 на 100 мм">
+    <picture><source media="(max-width: 600px)" srcset={small.src} /><img src={big.src} width="1920" height="440" alt="" fetchpriority="high" /></picture>
+  </div>
+  <div class="container hero__body">
+    <h1>Металеві підвісні стелі — оберіть комірку й побачте ціну</h1>
+    <p class="hero__sub">Грильято й кубоподібна рейка для магазинів, ТРЦ та офісів.</p>
+    <div class="hero__pick" data-rec="P-R004">
+      <Seg unit="мм" class="js-only" name="hero-cell" legend="Комірка грильято, мм" checked="100" options={prices.g.map((s) => ({ value: s.id, label: s.id }))} />
+      <p class="hero__system num" id="hero-system">Грильято, комірка 100×100 мм</p>
+      <p class="hero__price num" id="hero-price">{perMetre(start.kop)}</p>
+      <p class="note">{priceNote}</p>
+    </div>
+    <div class="hero__do">
+      <a class="btn btn--main" href="#rozrahunok">Розрахувати вартість</a>
+      <a class="link" href="#kontakty">Надіслати креслення</a>
+    </div>
+    <figure class="hero__photo" data-rec="P-R003">
+      <div class="photo"><Picture src={bristol} formats={["avif", "webp"]} widths={[430, 850]} sizes="(max-width: 960px) 92vw, 430px" alt="Темна стеля грильято з круглими світильниками в залі ТРЦ «Бристоль»" /></div>
+      <figcaption class="note">Змонтована стеля: ТРЦ «Бристоль», Ковель</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .hero__ceiling { height: clamp(240px, 96svh - 468px, 440px); animation: open var(--dur-hero) var(--ease-out) both; }
+  @keyframes open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  .hero__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; column-gap: var(--gap); padding-top: var(--space-lg); }
+  h1 { grid-column: 1 / 9; }
+  .hero__sub { grid-column: 1 / 9; margin-top: var(--space-sm); }
+  .hero__do { grid-column: 1 / 9; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs) var(--space-md); align-self: start; margin-top: var(--space-md); }
+  .hero__pick { grid-column: 9 / 13; grid-row: 1 / 3; }
+  .hero__pick :global(.seg__row) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .hero__system { margin-top: var(--space-xs); font-weight: 600; }
+  .hero__price { margin-bottom: var(--space-3xs); font: 700 var(--text-price)/1.1 var(--font-display); letter-spacing: -.02em; }
+  .hero__photo { grid-column: 9 / 13; grid-row: 3; }
+  .hero__photo .photo { height: 116px; }
+  .hero__photo :global(img) { object-position: 50% 12%; }
+  .hero__photo figcaption { margin-top: var(--space-2xs); }
+  @media (max-width: 60rem) {
+    .hero__ceiling { height: clamp(180px, 34svh, 340px); }
+    .hero__body { display: block; }
+    .hero__pick, .hero__do { margin-top: var(--space-md); }
+    .hero__photo { margin-top: var(--space-lg); }
+    .hero__photo .photo { height: auto; aspect-ratio: 5 / 2; }
+  }
+  @media (max-width: 40rem) {
+    .hero__ceiling { height: clamp(150px, 100svh - 656px, 210px); }
+    .hero__body { padding-top: var(--space-md); }
+    .hero__sub { margin-top: var(--space-2xs); }
+    .hero__pick, .hero__do { margin-top: var(--space-sm); }
+    .hero__do { display: grid; justify-items: center; gap: var(--space-3xs); }
+    .hero__do .btn { width: 100%; }
+  }
+</style>
